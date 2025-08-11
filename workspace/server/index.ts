@@ -1,32 +1,25 @@
 import express from "express";
-import { fileURLToPath } from "url";
-import path from "path";
-import { setUpVite } from "./vite";
-import { registerRoutes } from "./routes";
+import cors from "cors";
+import { registerRoutes } from "./routes.js";
+import { createServer } from "http";
+import { setUpVite } from "./vite.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const dirname = path.dirname(__filename);
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-async function startServer() { 
-  try{ 
-  console.log("starting server...");
-  const app = express();
-  
+(async () => {
+  // Register all API routes
+  await registerRoutes(app);
 
-  registerRoutes(app); // API routes
+  // Serve frontend via Vite dev middleware (development only)
+  if (process.env.NODE_ENV !== "production") {
+    await setUpVite(app);
+  }
 
-  await setUpVite(app); // Vite middleware
-
-  app.get("/api/test", (req, res) => {
-    res.send("API is working");
-  });
-
+  // Start HTTP server
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => {
+  createServer(app).listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
   });
-} catch (err){ console.error("Server started error:",err);
-
-}
-}
-startServer();
+})();

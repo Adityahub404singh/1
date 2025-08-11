@@ -2,27 +2,22 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "rootDir": "./",
     "moduleResolution": "Node",
-    "lib":["ESNext"],
     "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
-    "outDir": "./dist",
+    "forceConsistentCasingInFileNames": true,
     "strict": true,
     "skipLibCheck": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames":true,
+    "outDir": "./dist",
+    "rootDir": "./",
     "baseUrl": "./",
     "paths": {
-      "@shared/*": ["../shared/*"],
-      "@components/*": ["components/ui/*"],
-      "@pages/*":["pages/*"],
-      "@/*": ["../client/src/*"]
+      "@shared/*": ["../shared/*"]
     },
-    "types": ["vite"]
+    "lib": ["ESNext"]
   },
   "ts-node": {
-    
     "esm": true
   },
   "include": ["./**/*.ts"],
